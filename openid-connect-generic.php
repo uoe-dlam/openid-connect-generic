@@ -17,8 +17,8 @@
  * Plugin URI:
  * Description:       Modified version of the Jonathan Daggerhart's OpenID Connect Generic plugin to support UoE Wordpress multisite Blogging platform.
  * Version:           3.11.6
- * Requires at least: 6.7
- * Requires PHP:      8.2
+ * Requires at least: 5.0
+ * Requires PHP:      8.0
  * Author:            UoE DLAM (based on work by daggerhart)
 
  * Author URI:        https://www.daggerhartlab.com
