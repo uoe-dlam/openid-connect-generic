@@ -56,7 +56,7 @@ Before publishing a new release, update the version string (`X.Y.Z-pN`) in all 4
 
     Create tag `3.11.6-p1` and publish the release.
 
-**When creating a Pull Request please make sure it is points to OUR fork and not the original**
+**When creating a Pull Request please make sure it is points to OUR fork and not the upstream repository**
 
 # Build plugin
 
