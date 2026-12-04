@@ -14,6 +14,7 @@
  *
  * @wordpress-plugin
  * Plugin Name:       OpenID Connect Generic (UoE DLAM version)
+ * Plugin URI:        https://github.com/uoe-dlam/openid-connect-generic
  * Description:       Modified version of the Jonathan Daggerhart's OpenID Connect Generic plugin to support UoE Wordpress multisite Blogging platform.
  * Version:           3.11.6-p2
  * Requires at least: 5.0
@@ -25,7 +26,7 @@
  * Domain Path:       /languages
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
- * Update URI:		  https://github.com/uoe-dlam/openid-connect-generic
+ * Update URI:        https://github.com/uoe-dlam/openid-connect-generic
  */
 
 /*
