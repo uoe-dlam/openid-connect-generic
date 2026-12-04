@@ -1,4 +1,4 @@
-name: Prepare & Deploy a Release
+name: Build & Release
 
 on:
     release:
@@ -9,7 +9,6 @@ permissions:
 
 jobs:
     build:
-        name: New Release
         runs-on: ubuntu-latest
 
         steps:
@@ -36,6 +35,6 @@ jobs:
                   cd /tmp/package && zip -r $GITHUB_WORKSPACE/$PLUGIN_SLUG.zip $PLUGIN_SLUG
 
             - name: Upload ZIP
-              uses: softprops/action-gh-release@v2
+              uses: softprops/action-gh-release@v3
               with:
                   files: daggerhart-openid-connect-generic.zip
