@@ -30,7 +30,33 @@ Please create all feature branches out of it (uoe-dlam-openid-main) and merge al
 
 Do not merge our changes into develop or main branch. Those branches should be only synced with upstream.
 
-**When creating a Pull Request please make sure it is points to OUR fork and not the original**
+## Release & Versioning Guide
+
+- When syncing with a new upstream release (upstream `3.11.6` -> `3.11.7`): reset the patch suffix to `-p1` (`3.11.7-p1`).
+
+- When adding custom changes on the same upstream base increment the patch suffix (e.g., `3.11.7-p1` -> `3.11.7-p2`).
+
+## Release Checklist
+
+Before publishing a new release, update the version string (`X.Y.Z-pN`) in all 4 places:
+
+1. In the main plugin file `openid-connect-generic.php` update file header:
+
+    `* Version: 3.11.6-p1`
+
+2. In the main plugin file `openid-connect-generic.php` update PHP version constant:
+
+    `const VERSION = '3.11.6-p1';`
+
+3. In the `readme.txt` file update:
+
+    `Stable tag: 3.11.6-p1`
+
+4. Git Tag and GitHub Release:
+
+    Create tag `3.11.6-p1` and publish the release.
+
+**When creating a Pull Request please make sure it is points to OUR fork and not the upstream repository.**
 
 # Build plugin
 
