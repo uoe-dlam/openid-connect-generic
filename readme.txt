@@ -1,4 +1,4 @@
-=== OpenID Connect Generic Client ===
+=== OpenID Connect Generic (UoE DLAM version) ===
 Contributors: daggerhart, tnolte
 Tags: security, login, oauth2, openidconnect, apps, authentication, autologin, sso
 Requires at least: 5.0
