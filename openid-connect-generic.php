@@ -15,7 +15,7 @@
  * @wordpress-plugin
  * Plugin Name:       OpenID Connect Generic (UoE DLAM version)
  * Description:       Modified version of the Jonathan Daggerhart's OpenID Connect Generic plugin to support UoE Wordpress multisite Blogging platform.
- * Version:           3.11.6-p1
+ * Version:           3.11.6-p2
  * Requires at least: 5.0
  * Requires PHP:      8.0
  * Author:            UoE DLAM (based on work by daggerhart)
@@ -107,7 +107,7 @@ class OpenID_Connect_Generic {
 	 *
 	 * @var string
 	 */
-	const VERSION = '3.11.6-p1';
+	const VERSION = '3.11.6-p2';
 
 	/**
 	 * Option flagging the admin notice about linking users without a verified email.
