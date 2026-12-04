@@ -9,6 +9,10 @@ Semantic Versioning 2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add custom WordPress auto update feature (PR #)
+
 ## [3.11.6-p1] - 2026-11-04
 
 ### Updated
@@ -22,7 +26,6 @@ Semantic Versioning 2.0.0
 
 - Added UOE-DLAM-CHANGELOG.md file (PR #9)
 - Block WordPress auto update feature (PR #10)
-- Add custom WordPress auto update feature (PR #)
 
 [Unreleased]: https://github.com/uoe-dlam/openid-connect-generic/compare/3.11.6-p1...HEAD
 [3.11.6-p1]: https://github.com/uoe-dlam/openid-connect-generic/releases/tag/3.11.6-p1
