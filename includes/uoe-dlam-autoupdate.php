@@ -27,6 +27,7 @@ $update_checker = PucFactory::buildUpdateChecker(
 	$fork_slug
 );
 
+// @phpstan-ignore method.notFound
 $update_checker->getVcsApi()->enableReleaseAssets();
 
 if ( defined( 'UOE_DLAM_BLOGS_PAT' ) && is_string( UOE_DLAM_BLOGS_PAT ) && '' !== UOE_DLAM_BLOGS_PAT ) {
