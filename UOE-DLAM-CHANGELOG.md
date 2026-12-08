@@ -9,6 +9,10 @@ Semantic Versioning 2.0.0
 
 ## [Unreleased]
 
+## [3.11.7-p1] - 2026-12-08
+
+- Merged upstream 3.11.7 (PR #19)
+
 ## [3.11.6-p1] - 2026-11-04
 
 ### Updated
