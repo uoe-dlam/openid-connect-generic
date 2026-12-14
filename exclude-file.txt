@@ -1,3 +1,4 @@
+exclude-file.txt
 .git*
 Jenkinsfile
 phpcs*
