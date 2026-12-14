@@ -18,7 +18,7 @@ dist/**
 .github/**
 .devcontainer/**'
 .vscode/**
-tests/**3.11
+tests/**
 scripts/**
 phpunit*
 vendor/bin/**
