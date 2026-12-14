@@ -18,7 +18,7 @@ dist/**
 .github/**
 .devcontainer/**
 .vscode/**
-tests/**
+tests/
 scripts/**
 phpunit*
 vendor/bin/**
@@ -31,7 +31,7 @@ phpstan*
 grumphp*
 docker-compose*
 codecov.yml
-tools/**
+tools/
 wp-cli.yml
 UOE-DLAM-CHANGELOG.md
 UOE-DLAM-README.md
