@@ -18,18 +18,29 @@ defined( 'ABSPATH' ) || exit;
 
 use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
 
-$fork_slug = 'daggerhart-openid-connect-generic';
-$main_plugin_file = dirname( __DIR__ ) . '/openid-connect-generic.php';
+if ( check_token() ) {
+	$git_repo_url     = 'https://github.com/uoe-dlam/openid-connect-generic';
+	$main_plugin_file = dirname( __DIR__ ) . '/openid-connect-generic.php';
+	$slug             = 'daggerhart-openid-connect-generic';
 
-$update_checker = PucFactory::buildUpdateChecker(
-	'https://github.com/uoe-dlam/openid-connect-generic',
-	$main_plugin_file,
-	$fork_slug
-);
+	$update_checker = PucFactory::buildUpdateChecker(
+		$git_repo_url,
+		$main_plugin_file,
+		$slug
+	);
 
-// @phpstan-ignore method.notFound
-$update_checker->getVcsApi()->enableReleaseAssets();
+	// @phpstan-ignore method.notFound
+	$update_checker->getVcsApi()->enableReleaseAssets();
 
-if ( defined( 'UOE_DLAM_BLOGS_PAT' ) && is_string( UOE_DLAM_BLOGS_PAT ) && '' !== UOE_DLAM_BLOGS_PAT ) {
+	/** @disregard P1011 */
 	$update_checker->setAuthentication( UOE_DLAM_BLOGS_PAT );
+}
+
+/**
+ * Check if the UOE_DLAM_BLOGS_PAT constant has been defined properly
+ *
+ * @return bool
+ */
+function check_token() {
+	return defined( 'UOE_DLAM_BLOGS_PAT' ) && is_string( UOE_DLAM_BLOGS_PAT ) && '' !== UOE_DLAM_BLOGS_PAT;
 }
