@@ -94,8 +94,6 @@ Notes
  */
 class OpenID_Connect_Generic {
 
-
-
 	/**
 	 * Singleton instance of self
 	 *

@@ -58,28 +58,6 @@ Before publishing a new release, update the version string (`X.Y.Z-pN`) in all 4
 
 **When creating a Pull Request please make sure it is points to OUR fork and not the upstream repository.**
 
-# Build plugin
-
-Please remember to run:
-
-- `composer install`
-
-- `npm install`
-
-To get plug-in build for the WordPress please run:
-
-- `npm run build-dist`
-
-This will then update the content of the `dist` directory with the latest changes.
-
-Please zip the content of this directory as `daggerhart-openid-connect-generic.zip` and upload to the Blogs platform with standard WordPress upload plug-in form.
-
-## Important
-
-The decompressed folder name should be **`daggerhart-openid-connect-generic`**.
-
-Please make sure you do not include any `git` related folders and files.
-
 # Plugin auto update
 
 This is done by using another plugin:
@@ -96,7 +74,7 @@ To buld a new release you just have to create a new tag on the main branch and p
 
 Jenkins will pick that up and buid the release for a new tag and generate zip files that will be attached to the release.
 
-Please format the CHANGELOG.md correctly as Jenking will also prepare the release statement.
+Please format the UOE-DLAM-CHANGELOG.md correctly as Jenking will also prepare the release statement.
 
 Please be aware that when doing a new release all Blogs servers (dev, test and LIVE!) will pick it up and autoupdate, if enabled.
 
