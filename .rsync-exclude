@@ -32,6 +32,6 @@ docker-compose*
 codecov.yml
 tools/
 wp-cli.yml
-UOE-DLAM-README.md
-UOE-DLAM-CHANGELOG.md
-Jenkinsfile
+UOE-DLAM-README*
+UOE-DLAM-CHANGELOG*
+Jenkins*
