@@ -32,9 +32,9 @@ Do not merge our changes into develop or main branch. Those branches should be o
 
 ## Release & Versioning Guide
 
-- When syncing with a new upstream release (upstream `3.11.6` -> `3.11.7`): reset the patch suffix to `-p1` (`3.11.7-p1`).
+- When syncing with a new upstream release (upstream `3.11.6` -> `3.11.7`): reset the patch suffix to `-p001` (`3.11.7-p001`).
 
-- When adding custom changes on the same upstream base increment the patch suffix (e.g., `3.11.7-p1` -> `3.11.7-p2`).
+- When adding custom changes on the same upstream base increment the patch suffix (e.g., `3.11.7-p001` -> `3.11.7-p002`).
 
 ## Release Checklist
 
