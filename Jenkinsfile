@@ -7,7 +7,8 @@ pipeline {
     }
 
     environment {
-        PLUGIN_SLUG = 'ed-sso'
+        PLUGIN_SLUG = 'daggerhart-openid-connect-generic'
+		GIT_SLUG = 'openid-connect-generic'
         CREDENTIAL_ID = 'git-token-releases-openid'
         VERSION  = "${env.TAG_NAME?.replaceFirst('^v', '') ?: ''}"
     }
@@ -50,7 +51,7 @@ pipeline {
                         docker run --rm -v "\$(pwd)":/app -w /app alpine sh -c "
                             apk add --no-cache zip rsync &&
                             mkdir -p /tmp/${PLUGIN_SLUG} &&
-                            rsync -a --stats --exclude='.git*' --exclude='Jenkinsfile' --exclude='phpcs*' --exclude='README*' --exclude='CHANGELOG*' --exclude='composer.*' ./ /tmp/${PLUGIN_SLUG}/ &&
+                            rsync -a --stats --exclude-from='exclude-file.txt' ./ /tmp/${PLUGIN_SLUG}/ &&
                             cd /tmp && zip -rq /app/${PLUGIN_SLUG}.zip ${PLUGIN_SLUG}
                         "
                     """
@@ -68,7 +69,7 @@ pipeline {
                                 index(\$0, "## " ver) == 1 { flag=1; next }
                                 /^## \\[/ { flag=0 }
                                 flag
-                            ' CHANGELOG.md
+                            ' UOE-DLAM-CHANGELOG.md
                         """,
                         returnStdout: true
                     ).trim()
@@ -79,7 +80,7 @@ pipeline {
 
                     createGitHubRelease(
                         credentialId: "${CREDENTIAL_ID}",
-                        repository: "uoe-dlam/${PLUGIN_SLUG}",
+                        repository: "uoe-dlam/${GIT_SLUG}",
                         tag: "${env.TAG_NAME}",
                         name: "${env.TAG_NAME}",
                         commitish: 'main',
@@ -97,7 +98,7 @@ pipeline {
             steps {
                 uploadGithubReleaseAsset(
                     credentialId: "${CREDENTIAL_ID}",
-                    repository: "uoe-dlam/${PLUGIN_SLUG}",
+                    repository: "uoe-dlam/${GIT_SLUG}",
                     tagName: "${env.TAG_NAME}",
                     uploadAssets: [
                         [filePath: "${PLUGIN_SLUG}.zip"]
