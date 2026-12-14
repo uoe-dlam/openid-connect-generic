@@ -32,7 +32,7 @@ if ( check_token() ) {
 	// @phpstan-ignore method.notFound
 	$update_checker->getVcsApi()->enableReleaseAssets();
 
-	/** @disregard P1011 */
+	// @phpstan-ignore constant.notFound
 	$update_checker->setAuthentication( UOE_DLAM_BLOGS_PAT );
 }
 
