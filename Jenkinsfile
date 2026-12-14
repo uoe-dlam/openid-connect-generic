@@ -51,7 +51,7 @@ pipeline {
                         docker run --rm -v "\$(pwd)":/app -w /app alpine sh -c "
                             apk add --no-cache zip rsync &&
                             mkdir -p /tmp/${PLUGIN_SLUG} &&
-                            rsync -avnvv --stats --exclude-from='.rsync-exclude' ./ /tmp/${PLUGIN_SLUG}/ &&
+                            rsync -av --stats --exclude-from='.rsync-exclude' ./ /tmp/${PLUGIN_SLUG}/ &&
                             cd /tmp && zip -rq /app/${PLUGIN_SLUG}.zip ${PLUGIN_SLUG}
                         "
                     """
