@@ -1,6 +1,5 @@
 .rsync-exclude
 .git*
-Jenkinsfile
 phpcs*
 README*
 CHANGELOG*
@@ -33,5 +32,6 @@ docker-compose*
 codecov.yml
 tools/
 wp-cli.yml
-UOE-DLAM-CHANGELOG.md
 UOE-DLAM-README.md
+UOE-DLAM-CHANGELOG.md
+Jenkinsfile
