@@ -88,7 +88,17 @@ https://github.com/YahnisElsts/plugin-update-checker
 
 and a separate confguration file: /includes/uoe-dlam-autoupdate.php
 
-It will look at the latest release and if there is a new one it will automatically download and update the plugin.
+Uses YahnisElsts\PluginUpdateChecker plugin to check for the updates automatically.
+
+It will only update to the latest tag that has been correctly build on the Jenkins server.
+
+To buld a new release you just have to create a new tag on the main branch and push to the origin.
+
+Jenkins will pick that up and buid the release for a new tag and generate zip files that will be attached to the release.
+
+Please format the CHANGELOG.md correctly as Jenking will also prepare the release statement.
+
+Please be aware that when doing a new release all Blogs servers (dev, test and LIVE!) will pick it up and autoupdate, if enabled.
 
 It reuires PAT (Fine-grained Personal Access Token) defined as UOE_DLAM_BLOGS_PAT and set up in git to be able to read the repository.
 
