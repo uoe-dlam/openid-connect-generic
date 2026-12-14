@@ -21,7 +21,7 @@ dist/**
 tests/
 scripts/**
 phpunit*
-vendor/bin/**
+vendor/bin/
 wordpress/**
 CONTRIBUTING.md
 README.md
