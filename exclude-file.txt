@@ -16,7 +16,7 @@ package-lock.json
 dist/**
 .git/**
 .github/**
-.devcontainer/**'
+.devcontainer/**
 .vscode/**
 tests/**
 scripts/**
