@@ -42,19 +42,19 @@ Before publishing a new release, update the version string (`X.Y.Z-pN`) in all 4
 
 1. In the main plugin file `openid-connect-generic.php` update file header:
 
-    `* Version: 3.11.6-p1`
+    `* Version: 3.11.6-p001`
 
 2. In the main plugin file `openid-connect-generic.php` update PHP version constant:
 
-    `const VERSION = '3.11.6-p1';`
+    `const VERSION = '3.11.6-p001';`
 
 3. In the `readme.txt` file update:
 
-    `Stable tag: 3.11.6-p1`
+    `Stable tag: 3.11.6-p001`
 
 4. Git Tag and GitHub Release:
 
-    Create tag `3.11.6-p1` and publish the release.
+    Create tag `3.11.6-p001` and publish the release.
 
 **When creating a Pull Request please make sure it is points to OUR fork and not the upstream repository.**
 
