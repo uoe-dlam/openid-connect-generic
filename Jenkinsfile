@@ -11,8 +11,6 @@ pipeline {
 		GIT_SLUG = 'openid-connect-generic'
         CREDENTIAL_ID = 'git-token-releases-openid'
         VERSION  = "${env.TAG_NAME?.replaceFirst('^v', '') ?: ''}"
-		WORDPRESS_ABSPATH = "${env.WORKSPACE}/tools/local-env/wp/"
-		WP_MULTISITE = 1
     }
 
     stages {
