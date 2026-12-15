@@ -73,7 +73,7 @@ pipeline {
 			}
 			steps {
 				sh '''
-					composer require johnpbloch/wordpress-core:7.2.* php-stubs/wordpress-stubs:7.2.* wp-phpunit/wp-phpunit:7.2.* --dev --prefer-source --update-with-all-dependencies --no-interaction --no-progress
+					composer require johnpbloch/wordpress-core:7.2.* php-stubs/wordpress-stubs:7.2.* wp-phpunit/wp-phpunit:7.2.* phpstan/phpstan:^2.0 phpstan/phpstan-deprecation-rules:^2.0 szepeviktor/phpstan-wordpress:^2.0 --dev --prefer-source --update-with-all-dependencies --no-interaction --no-progress
             		composer install --prefer-dist --no-interaction --no-progress
 					WP_MULTISITE=1 composer phpunit
 				'''
