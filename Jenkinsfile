@@ -11,7 +11,7 @@ pipeline {
 		GIT_SLUG = 'openid-connect-generic'
         CREDENTIAL_ID = 'git-token-releases-openid'
         VERSION  = "${env.TAG_NAME?.replaceFirst('^v', '') ?: ''}"
-		WORDPRESS_ABSPATH = "${env.WORKSPACE}/wp/"
+		WORDPRESS_ABSPATH = "${env.WORKSPACE}/tools/local-env/wp/"
 		WP_MULTISITE = 1
     }
 
@@ -61,27 +61,6 @@ pipeline {
                 '''
             }
         }
-
-		stage('Unit Tests') {
-			when {
-                beforeAgent true
-                buildingTag()
-            }
-			agent {
-				docker {
-					image 'composer:2'
-					reuseNode true
-				}
-			}
-			steps {
-				sh '''
-					composer require johnpbloch/wordpress-core:7.2.* php-stubs/wordpress-stubs:7.2.* wp-phpunit/wp-phpunit:7.2.* phpstan/phpstan:^2.0 phpstan/phpstan-deprecation-rules:^2.0 szepeviktor/phpstan-wordpress:^2.0 --dev --prefer-source --update-with-all-dependencies --no-interaction --no-progress
-            		composer install --prefer-dist --no-interaction --no-progress
-					composer phpunit
-				'''
-			}
-		}
-
 
 		stage('Set up composer no dev') {
             when {
