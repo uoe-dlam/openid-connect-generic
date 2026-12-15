@@ -6,19 +6,19 @@ It contains some changes to support its use in the University of Edinburgh Blogg
 
 Here is a list of changes made to the original plug-in ([details in PR #1](https://github.com/uoe-dlam/openid-connect-generic/pull/1)):
 
-- Use of `get_site_transient` instead of `get_transient`
-- Use of `set_site_transient` instead of `set_transient`
-- Some options were moved to config (wp-config.php):
-    - 'login_button_text' => 'OIDC_LOGIN_BUTTON_TEXT',
-    - 'email_format' => 'OIDC_ENDPOINT_EMAIL_FORMAT',
-    - 'alternate_redirect_uri' => 'OIDC_ALTERNATE_REDIRECT_URI',
-    - 'identity_key' => 'OIDC_IDENTITY_KEY',
-    - 'identify_with_username' => 'OIDC_IDENTIFY_WITH_USERNAME',
-- Client secret has been removed from being displayed on the plug-in page,
-- Client secret is stored in an external file (a change requires raising a Unidesk call),
-- The redirect uri has been set to the main blog (site): `$redirect_uri = get_admin_url( get_main_site_id() ) . 'admin-ajax.php?action=openid-connect-authorize';`,
-- The discovery form (Quick Setup: Import from Discovery Document) has been removed,
-- The plug-in setup form is only available in the main blog site dashboard.
+-   Use of `get_site_transient` instead of `get_transient`
+-   Use of `set_site_transient` instead of `set_transient`
+-   Some options were moved to config (wp-config.php):
+    -   'login_button_text' => 'OIDC_LOGIN_BUTTON_TEXT',
+    -   'email_format' => 'OIDC_ENDPOINT_EMAIL_FORMAT',
+    -   'alternate_redirect_uri' => 'OIDC_ALTERNATE_REDIRECT_URI',
+    -   'identity_key' => 'OIDC_IDENTITY_KEY',
+    -   'identify_with_username' => 'OIDC_IDENTIFY_WITH_USERNAME',
+-   Client secret has been removed from being displayed on the plug-in page,
+-   Client secret is stored in an external file (a change requires raising a Unidesk call),
+-   The redirect uri has been set to the main blog (site): `$redirect_uri = get_admin_url( get_main_site_id() ) . 'admin-ajax.php?action=openid-connect-authorize';`,
+-   The discovery form (Quick Setup: Import from Discovery Document) has been removed,
+-   The plug-in setup form is only available in the main blog site dashboard.
 
 # Contribution
 
@@ -32,9 +32,9 @@ Do not merge our changes into develop or main branch. Those branches should be o
 
 ## Release & Versioning Guide
 
-- When syncing with a new upstream release (upstream `3.11.6` -> `3.11.7`): reset the patch suffix to `-p001` (`3.11.7-p001`).
+-   When syncing with a new upstream release (upstream `3.11.6` -> `3.11.7`): reset the patch suffix to `-p001` (`3.11.7-p001`).
 
-- When adding custom changes on the same upstream base increment the patch suffix (e.g., `3.11.7-p001` -> `3.11.7-p002`).
+-   When adding custom changes on the same upstream base increment the patch suffix (e.g., `3.11.7-p001` -> `3.11.7-p002`).
 
 ## Release Checklist
 
@@ -52,9 +52,9 @@ Before publishing a new release, update the version string (`X.Y.Z-pN`) in all 4
 
     `Stable tag: 3.11.6-p001`
 
-4. Git Tag and GitHub Release:
+4. Git Tag:
 
-    Create tag `3.11.6-p001` and publish the release.
+    Create tag `3.11.6-p001`
 
 **When creating a Pull Request please make sure it is points to OUR fork and not the upstream repository.**
 
@@ -128,7 +128,7 @@ It reuires PAT (Fine-grained Personal Access Token) defined as UOE_DLAM_BLOGS_PA
 
 Set up OpenID on main blogs dashboard (Settings --> OpenID Connect Client) and set:
 
-- Nickname Key: `name`
-- Display Name Formatting: `{name}`
+-   Nickname Key: `name`
+-   Display Name Formatting: `{name}`
 
 Leave the rest of the options unchanged.
