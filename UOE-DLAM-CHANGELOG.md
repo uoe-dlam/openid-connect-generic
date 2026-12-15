@@ -9,8 +9,6 @@ Semantic Versioning 2.0.0
 
 ## [Unreleased]
 
-## [3.11.7-p2] - 2026-12-08
-
 ### Added
 
 -   Add custom WordPress auto update feature (PR #17)
