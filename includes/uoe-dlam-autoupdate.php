@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 
 use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
 
-if ( check_token() ) {
+if ( oidcg_check_token() ) {
 	$git_repo_url     = 'https://github.com/uoe-dlam/openid-connect-generic';
 	$main_plugin_file = dirname( __DIR__ ) . '/openid-connect-generic.php';
 	$slug             = 'daggerhart-openid-connect-generic';
@@ -41,6 +41,6 @@ if ( check_token() ) {
  *
  * @return bool
  */
-function check_token() {
+function oidcg_check_token() {
 	return defined( 'UOE_DLAM_BLOGS_PAT' ) && is_string( UOE_DLAM_BLOGS_PAT ) && '' !== UOE_DLAM_BLOGS_PAT;
 }
