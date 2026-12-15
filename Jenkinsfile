@@ -73,8 +73,8 @@ pipeline {
             }
             steps {
                 sh '''
+					rm -rf vendor
                     composer install --no-interaction --prefer-dist --no-progress --no-dev --optimize-autoloader
-					composer dump-autoload --no-interaction --no-dev --optimize
                 '''
             }
         }
