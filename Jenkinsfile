@@ -22,6 +22,38 @@ pipeline {
             steps { checkout scm }
         }
 
+		stage('Static Analysis') {
+			agent {
+				docker {
+					image 'php:8.2-cli'
+					reuseNode true
+					args '-v /tmp/composer-cache:/tmp/composer-cache'
+				}
+			}
+			environment {
+				WP_MULTISITE = '1'
+				COMPOSER_VERSION = '2.6.6'
+				COMPOSER_CACHE_DIR = '/tmp/composer-cache'
+				COMPOSER_NO_INTERACTION = '1'
+				COMPOSER_PROCESS_TIMEOUT = '0'
+				COMPOSER_HOME = '/tmp/composer-home'
+			}
+			steps {
+				sh '''
+					set -e
+					apt-get update -qq && apt-get install -y -qq --no-install-recommends git unzip curl
+					mkdir -p "$COMPOSER_CACHE_DIR" "$COMPOSER_HOME" /tmp/bin
+					curl -sS https://getcomposer.org | php -- --version="${COMPOSER_VERSION}" --install-dir=/tmp/bin --filename=composer
+					export PATH="/tmp/bin:$PATH"
+
+					php -v
+					composer --version
+					composer install --prefer-dist
+					composer run-script analyze
+				'''
+			}
+		}
+
         stage('Run phpcs and composer') {
             when {
                 beforeAgent true
