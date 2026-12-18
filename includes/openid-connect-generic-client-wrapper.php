@@ -186,7 +186,7 @@ class OpenID_Connect_Generic_Client_Wrapper {
 				$redirect_url = home_url( '?' . $wp->query_string );
 			}
 			if ( ! empty( $wp->request ) ) {
-				$redirect_url = home_url( add_query_arg( null, null ) );
+				$redirect_url = home_url( add_query_arg( array() ) );
 				// @phpstan-ignore-next-line
 				if ( $wp->did_permalink ) {
 					$redirect_url = home_url( add_query_arg( $_GET, trailingslashit( $wp->request ) ) );
@@ -813,6 +813,9 @@ class OpenID_Connect_Generic_Client_Wrapper {
 	 * @return void
 	 */
 	public function login_user( $user, $token_response, $id_token_claim, $user_claim, $subject_identity ): void {
+		// Capture the time so that access token expiration can be calculated later.
+		$token_response['time'] = time();
+
 		// Store the tokens for future reference.
 		update_user_option( $user->ID, 'openid-connect-generic-last-token-response', $token_response );
 		update_user_option( $user->ID, 'openid-connect-generic-last-id-token-claim', $id_token_claim );
@@ -846,6 +849,12 @@ class OpenID_Connect_Generic_Client_Wrapper {
 	 */
 	public function save_refresh_token( $manager, $token, $token_response ): void {
 		if ( ! $this->settings->token_refresh_enable ) {
+			return;
+		}
+
+		// A refresh response may leave out the refresh token, in which case the
+		// current one stays valid (RFC 6749 section 6). Keep it.
+		if ( empty( $token_response['refresh_token'] ) ) {
 			return;
 		}
 
@@ -1109,7 +1118,13 @@ class OpenID_Connect_Generic_Client_Wrapper {
 			foreach ( $matches[0] as $match ) {
 				$key = substr( $match[0], 1, -1 );
 				$string .= substr( $format, $i, $match[1] - $i );
-				if ( ! $this->get_claim( $key, $user_claim, $info ) ) {
+				$found = $this->get_claim( $key, $user_claim, $info );
+				// A multivalued claim, such as Azure AD B2C's "emails", gives its first value.
+				if ( $found && is_array( $info ) ) {
+					$info = array_is_list( $info ) ? reset( $info ) : null;
+					$found = is_string( $info );
+				}
+				if ( ! $found ) {
 					if ( $error_on_missing_key ) {
 						return new WP_Error(
 							'incomplete-user-claim',

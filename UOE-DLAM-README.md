@@ -30,6 +30,16 @@ Please create all feature branches out of it (uoe-dlam-openid-main) and merge al
 
 Do not merge our changes into develop or main branch. Those branches should be only synced with upstream.
 
+When there is a new release on the upstream:
+
+-   sync our main with the upstream
+-   create a sync branch out of uoe-dlam-openid-main
+-   merge our main branch into it
+-   resolve any conflicts
+-   check if there is anything new to change ie: `get_transient` to `get_site_transient`
+-   test the sync branch on the Dev Blogs server
+-   create a PR to uoe-dlam-openid-main and merge, once happy and no issues
+
 ## Release & Versioning Guide
 
 -   When syncing with a new upstream release (upstream `3.11.6` -> `3.11.7`): reset the patch suffix to `-p001` (`3.11.7-p001`).
