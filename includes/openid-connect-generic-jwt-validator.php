@@ -445,7 +445,7 @@ class OpenID_Connect_Generic_JWT_Validator {
 	 */
 	private function migrate_legacy_jwks() {
 		$transient_name = 'openid_connect_jwks_' . md5( $this->jwks_uri );
-		$legacy_jwks = get_transient( $transient_name );
+		$legacy_jwks = get_site_transient( $transient_name );
 		if ( false === $legacy_jwks ) {
 			return array();
 		}
