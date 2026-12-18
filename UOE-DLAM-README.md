@@ -42,9 +42,9 @@ When there is a new release on the upstream:
 
 ## Release & Versioning Guide
 
--   When syncing with a new upstream release (upstream `3.11.6` -> `3.11.7`): reset the patch suffix to `-p1` (`3.11.7-p1`).
+-   When syncing with a new upstream release (upstream `3.11.6` -> `3.11.7`): reset the patch suffix to `-p001` (`3.11.7-p001`).
 
--   When adding custom changes on the same upstream base increment the patch suffix (e.g., `3.11.7-p1` -> `3.11.7-p2`).
+-   When adding custom changes on the same upstream base increment the patch suffix (e.g., `3.11.7-p001` -> `3.11.7-p002`).
 
 ## Release Checklist
 
@@ -52,43 +52,43 @@ Before publishing a new release, update the version string (`X.Y.Z-pN`) in all 4
 
 1. In the main plugin file `openid-connect-generic.php` update file header:
 
-    `* Version: 3.11.6-p1`
+    `* Version: 3.11.6-p001`
 
 2. In the main plugin file `openid-connect-generic.php` update PHP version constant:
 
-    `const VERSION = '3.11.6-p1';`
+    `const VERSION = '3.11.6-p001';`
 
 3. In the `readme.txt` file update:
 
-    `Stable tag: 3.11.6-p1`
+    `Stable tag: 3.11.6-p001`
 
-4. Git Tag and GitHub Release:
+4. Git Tag:
 
-    Create tag `3.11.6-p1` and publish the release.
+    Create tag `3.11.6-p001`
 
 **When creating a Pull Request please make sure it is points to OUR fork and not the upstream repository.**
 
-# Build plugin
+# Plugin auto update
 
-Please remember to run:
+This is done by using another plugin:
 
--   `composer install`
+https://github.com/YahnisElsts/plugin-update-checker
 
--   `npm install`
+and a separate confguration file: /includes/uoe-dlam-autoupdate.php
 
-To get plug-in build for the WordPress please run:
+Uses YahnisElsts\PluginUpdateChecker plugin to check for the updates automatically.
 
--   `npm run grunt build-dist`
+It will only update to the latest tag that has been correctly build on the Jenkins server.
 
-This will then update the content of the `dist` directory with the latest changes.
+To buld a new release you just have to create a new tag on the main branch and push to the origin.
 
-Please zip the content of this directory as `daggerhart-openid-connect-generic.zip` and upload to the Blogs platform with standard WordPress upload plug-in form.
+Jenkins will pick that up and buid the release for a new tag and generate zip files that will be attached to the release.
 
-## Important
+Please format the UOE-DLAM-CHANGELOG.md correctly as Jenking will also prepare the release statement.
 
-The decompressed folder name should be **`daggerhart-openid-connect-generic`**.
+Please be aware that when doing a new release all Blogs servers (dev, test and LIVE!) will pick it up and autoupdate, if enabled.
 
-Please make sure you do not include any `git` related folders and files.
+It reuires PAT (Fine-grained Personal Access Token) defined as UOE_DLAM_BLOGS_PAT and set up in git to be able to read the repository.
 
 # Example of wp-config.php entry:
 
@@ -133,6 +133,8 @@ Please make sure you do not include any `git` related folders and files.
 `define( 'OIDC_IDENTIFY_WITH_USERNAME', true );`
 
 `define( 'OIDC_LINK_UNVERIFIED_USERS', true );`
+
+`define( 'UOE_DLAM_BLOGS_PAT', '[YOUR PAT HERE]' );`
 
 Set up OpenID on main blogs dashboard (Settings --> OpenID Connect Client) and set:
 
